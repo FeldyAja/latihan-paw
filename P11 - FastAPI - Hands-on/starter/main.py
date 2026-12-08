@@ -1,4 +1,4 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 
 app = FastAPI(title="API KRS")
@@ -22,5 +22,17 @@ def beranda():
     return {"pesan": "API KRS berjalan"}
 
 @app.get("/matkul")
-def daftar():
-    return DATA
+def daftar(sks: int | None = None, batas: int = 8):
+    hasil = [m for m in DATA if sks is None or m["sks"] == sks]
+    return hasil[:batas]
+
+@app.get("/matkul/{kode}")
+def detail(kode: str):
+    for m in DATA:
+        if m["kode"] == kode:
+            return m
+    raise HTTPException(status_code=404, detail="Mata kuliah tidak ditemukan")
+
+@app.get("/halo/{nama}")
+def halo(nama: str):
+    return {"pesan": f"Halo, {nama}"}
