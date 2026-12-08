@@ -61,6 +61,10 @@ def ubah(kode: str, matkul: MatkulIn):
     lama.update(matkul.model_dump())
     return lama
 
+@app.delete("/matkul/{kode}", status_code=204)
+def hapus(kode: str):
+    DATA.remove(detail(kode))
+
 @app.get("/halo/{nama}")
 def halo(nama: str):
     return {"pesan": f"Halo, {nama}"}

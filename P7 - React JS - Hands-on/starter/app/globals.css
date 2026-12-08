@@ -4,3 +4,6 @@ body { margin: 0; padding: 24px; font-family: sans-serif; line-height: 1.6; }
 button { padding: 6px 14px; border-radius: 6px; border: 1px solid var(--utama); background: white; cursor: pointer; }
 button:disabled { opacity: 0.5; cursor: not-allowed; }
 [role="alert"] { color: #8C1515; }
+form div { margin-bottom: 12px; }
+label { display: block; }
+input { padding: 6px; width: 240px; max-width: 100%; }
